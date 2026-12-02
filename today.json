@@ -1,56 +1,56 @@
 {
- "d": 20788,
+ "d": 20789,
  "mode": "study",
- "module": "The Weekly Picture",
- "date": "Tuesday 1 December 2026",
+ "module": "CRM in Claude",
+ "date": "Wednesday 2 December 2026",
  "questions": [
   {
-   "q": "The Next Actions widget sorts open opportunities by next-step date. Where do deals with no date at all appear?",
+   "q": "Which Claude app can connect to our CRM?",
    "o": [
-    "They are excluded",
-    "At the bottom",
-    "At the top, with the overdue ones",
-    "In a separate widget"
+    "The web app at claude.ai",
+    "The Claude desktop app",
+    "Claude Code",
+    "All of them"
    ],
    "c": 2,
-   "e": "Overdue and undated deals float to the top. The widget is deliberately sort-based rather than date-filtered so it never goes stale.",
-   "module": "The Weekly Picture"
+   "e": "Claude Code. The connector screens in the desktop and web apps authenticate differently and will not accept this kind of credential.",
+   "module": "CRM in Claude"
   },
   {
-   "q": "What is weighted pipeline?",
+   "q": "You think someone else may have seen your credential. What do you do?",
    "o": [
-    "The total value of all open deals",
-    "Amount multiplied by probability, summed across open deals",
-    "The value of deals in Commit only",
-    "Last quarter's revenue"
+    "Watch for anything odd and report it if it happens",
+    "Tell Stephen straight away",
+    "Change your CRM password",
+    "Nothing, it is probably fine"
    ],
    "c": 1,
-   "e": "Weighted value is amount multiplied by probability. It is the risk-adjusted view and is always smaller than raw open pipeline - and it excludes any deal with no amount or no probability.",
-   "module": "The Weekly Picture"
+   "e": "Report it immediately so it can be withdrawn and replaced. Nobody minds a false alarm; waiting for evidence is the expensive option.",
+   "module": "CRM in Claude"
   },
   {
-   "q": "Which of these can you NOT do through the API on our version of the CRM?",
+   "q": "How do you get CRM access inside Claude?",
    "o": [
-    "Read opportunities",
-    "Create a saved view",
-    "Build a dashboard, star a favourite or reorder the sidebar",
-    "Update a case status"
-   ],
-   "c": 2,
-   "e": "Dashboards are read-only through the API on our version, and favourites and sidebar order cannot be set that way either. They have to be built by hand in the browser.",
-   "module": "The Weekly Picture"
-  },
-  {
-   "q": "Why are the dashboard's action tables built on sorts rather than date filters?",
-   "o": [
-    "Sorts are faster",
-    "Date filters rot - a hard-coded date quietly stops being right",
-    "The API cannot write filters",
-    "So the tables can be exported"
+    "Set it up yourself from the CRM settings",
+    "Ask Stephen - it is issued per person",
+    "Use a shared team login",
+    "It is switched on for everyone by default"
    ],
    "c": 1,
-   "e": "A view filtered on a hard-coded date keeps returning a confident, wrong answer as time passes. A sort-based table always floats the most urgent record to the top with no maintenance.",
-   "module": "The Weekly Picture"
+   "e": "It is issued individually by the administrator, with the setup instructions supplied alongside it. There is no self-service and no shared login.",
+   "module": "CRM in Claude"
+  },
+  {
+   "q": "Claude offers to update the next step on twenty-three opportunities at once. What is the right move?",
+   "o": [
+    "Let it run - that is the point of connecting it",
+    "Ask it to list the records and the exact change, then confirm",
+    "Refuse and do them all by hand",
+    "Run it and check the Sales Pulse tomorrow"
+   ],
+   "c": 1,
+   "e": "It has full write access, so a wrong bulk change is a real mess. Read the list first, then let it proceed.",
+   "module": "CRM in Claude"
   }
  ]
 }
