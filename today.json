@@ -1,56 +1,116 @@
 {
- "d": 20790,
- "mode": "study",
- "module": "Getting Started",
- "date": "Thursday 3 December 2026",
+ "d": 20791,
+ "mode": "exam",
+ "date": "Friday 4 December 2026",
  "questions": [
   {
-   "q": "What is the join key that ties the mailbox, the CRM and Intact together?",
+   "q": "Quotes - Missing Quote Ref shows zero, but you know most proposals have no quote number on them. What should you suspect?",
    "o": [
-    "The customer's company name",
-    "The quotation, pro forma or order number in the email subject",
-    "The account tier",
-    "The sales rep code"
+    "Somebody filled them all in",
+    "The filter may be matching on empty rather than blank, or the other way round",
+    "The view is for cases, not deals",
+    "Quote refs are optional so the view is irrelevant"
    ],
    "c": 1,
-   "e": "The document number in the subject line is how an email links itself to the right record. It is the cheapest integration we have.",
-   "module": "Getting Started"
+   "e": "Quote references have historically been stored as an empty string rather than nothing at all, so a filter written one way can undercount badly. Cross-check the count against the number of open proposals.",
+   "module": "Search, Filters & Views"
   },
   {
-   "q": "Which system is the system of record for quotations, invoices and real margin?",
+   "q": "Can you rely on the Sales Transaction object for a customer's spend history?",
    "o": [
-    "Twenty CRM",
-    "Intact ERP",
-    "The sales@ mailbox",
-    "The weekly pipeline spreadsheet"
-   ],
-   "c": 1,
-   "e": "Intact owns money and documents. The CRM owns relationships and control; the mailbox carries information between them.",
-   "module": "Getting Started"
-  },
-  {
-   "q": "Which of these belongs in the CRM rather than in Intact?",
-   "o": [
-    "The invoice value of last month's order",
-    "The stock level of a POS terminal",
-    "Who the economic buyer is at the account",
-    "The real margin on a shipped order"
+    "Yes, it is fed live from Intact",
+    "Yes, it is updated weekly",
+    "No — it is currently empty, the Intact backfill has not run",
+    "No — the object does not exist"
    ],
    "c": 2,
-   "e": "Relationship facts live in the CRM. Money and document facts live in Intact.",
-   "module": "Getting Started"
+   "e": "The object exists and is designed to join to Intact on the same Account code, but it has not been populated. Until the backfill runs, take the numbers from Intact.",
+   "module": "Quote to Order"
   },
   {
-   "q": "Why does an invitation email to the CRM never arrive?",
+   "q": "The Going Quiet view is described as 'no order in 90+ days'. What should you check before working it?",
    "o": [
-    "It is caught by the spam filter",
-    "The CRM's own outbound email is not configured, so the invite link must be copied and sent by hand",
-    "Cloudflare blocks all mail from the CRM",
-    "The mailbox is unlicensed"
+    "Nothing, the view recalculates every night",
+    "The date in the filter chip, because it is hardcoded and goes stale",
+    "That you are logged in as the right rep",
+    "The column widths"
    ],
    "c": 1,
-   "e": "Admins use Settings, Members, Invite by link, then send the link themselves. Waiting for an automatic invitation is waiting forever.",
-   "module": "Getting Started"
+   "e": "Going Quiet filters on a fixed date that was correct when the view was built and is meant to be refreshed quarterly. If the date is old, the view over-reports - it will list accounts that have ordered since.",
+   "module": "Search, Filters & Views"
+  },
+  {
+   "q": "Which field tells you who really owns an account?",
+   "o": [
+    "Account Owner",
+    "Sales Rep",
+    "Created By",
+    "Account Tier"
+   ],
+   "c": 1,
+   "e": "Sales Rep is the single field that decides whose book, whose pipeline and whose pulse email an account belongs to.",
+   "module": "People & Companies"
+  },
+  {
+   "q": "A customer rings about a delivery that has not arrived. Where does that belong?",
+   "o": [
+    "A new opportunity",
+    "A note on the opportunity",
+    "A Case for Customer Operations",
+    "A task for the supplier"
+   ],
+   "c": 2,
+   "e": "Winning the money is sales; delivering on the promise is Customer Operations. A delivery chase is a Case, not pipeline.",
+   "module": "Common Daily Workflows"
+  },
+  {
+   "q": "A PO arrives for a deal sitting at Proposal. What is the trap to avoid?",
+   "o": [
+    "Updating the amount",
+    "Leaving the stage at Proposal",
+    "Adding the quote ref",
+    "Writing a note"
+   ],
+   "c": 1,
+   "e": "Move it to Customer, our won stage. Left at Proposal it inflates open pipeline and keeps showing up in quote follow-up lists.",
+   "module": "Getting It Right First Time"
+  },
+  {
+   "q": "An email to sales@ contains a customer's decision deadline. What must happen for the CRM to hold it?",
+   "o": [
+    "Nothing — the email body syncs onto the record",
+    "Someone must type it into a Note or the deal's next step",
+    "Forward the email to yourself",
+    "Attach the email to a Task"
+   ],
+   "c": 1,
+   "e": "Synced email shows subject and participants only. If the detail is in the body, it does not exist in the CRM until a person writes it down.",
+   "module": "Data Quality Rules"
+  },
+  {
+   "q": "You quote a customer today. Which field changes to QUOTED?",
+   "o": [
+    "forecastCategory",
+    "amountBasis",
+    "quoteRef",
+    "probability"
+   ],
+   "c": 1,
+   "e": "amountBasis moves from ESTIMATED to QUOTED. At the same time put the quotation number in quoteRef and move the stage to Proposal.",
+   "module": "Opportunities & Pipeline"
+  },
+  {
+   "scenario": "A supplier asks how much business you have in the pipeline for their product this quarter. The dashboard shows an open pipeline value and a weighted value, and you know a lot of deals still have no amount and no close date.",
+   "q": "What is the right answer?",
+   "o": [
+    "Quote the open pipeline tile - it is the official figure",
+    "Quote the weighted figure, since it is more conservative",
+    "Give the number of live deals and say the values are incomplete, then offer a figure once the amounts are filled",
+    "Estimate the missing amounts yourself and add them in"
+   ],
+   "c": 2,
+   "e": "Deals with no amount are simply absent from both totals, and a quarter view needs close dates to filter on. The count of live deals is a fact; the value is not yet, and inventing amounts corrupts every roll-up afterwards.",
+   "module": "The Weekly Picture"
   }
  ]
 }
