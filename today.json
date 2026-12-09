@@ -1,56 +1,56 @@
 {
- "d": 20795,
+ "d": 20796,
  "mode": "study",
- "module": "Opportunities & Pipeline",
- "date": "Tuesday 8 December 2026",
+ "module": "Cases — the Customer Ops Queue",
+ "date": "Wednesday 9 December 2026",
  "questions": [
   {
-   "q": "Which set of fields feeds the Kill the Zebra view?",
+   "q": "What stamps the Acknowledged at, First response at and Resolved at timestamps on a case?",
    "o": [
-    "leadSource and vertical",
-    "displacementTarget, competitorDisplaced, priceExceptionStatus and vertical",
-    "quoteRef and amountBasis",
-    "forecastCategory and probability"
+    "You type them in when you have a moment",
+    "Moving the case Status — the workflow stamps them automatically",
+    "The Ops Pulse email at 08:00 and 18:00",
+    "The salesperson when they review the account"
    ],
    "c": 1,
-   "e": "Those four turn a displacement play from a story in someone's head into a countable deal on the scoreboard.",
-   "module": "Opportunities & Pipeline"
+   "e": "Moving the status is the whole action. Acknowledged stamps Acknowledged at, In Progress stamps First response at, Resolved stamps Resolved at. They are stamped once and never overwritten.",
+   "module": "Cases — the Customer Ops Queue"
   },
   {
-   "q": "Which forecast category means 'you would stake your reputation on it landing this period'?",
+   "q": "How quickly must an inbound customer item be acknowledged?",
    "o": [
-    "Pipeline",
-    "Best Case",
-    "Commit",
-    "Omitted"
+    "Within 1 working hour, or 15 minutes if it is Urgent",
+    "Within 4 working hours",
+    "Same working day",
+    "Before the end of the week"
+   ],
+   "c": 0,
+   "e": "The standard acknowledgement SLA is 1 working hour. Urgent items — site down, deadline today, key account at risk — drop that to 15 minutes.",
+   "module": "Cases — the Customer Ops Queue"
+  },
+  {
+   "q": "An email arrives at sales@ from someone who is not in the CRM as a contact. What happens?",
+   "o": [
+    "A case is created with no company linked",
+    "A case is created and assigned to the sales rep",
+    "No case is created — the email surfaces in the Ops Pulse email for a person to handle",
+    "The email is deleted as spam"
    ],
    "c": 2,
-   "e": "Commit. Best Case is winnable if things go our way, Pipeline is real but earlier, Omitted is tracked deliberately outside the numbers.",
-   "module": "Opportunities & Pipeline"
+   "e": "Only senders that resolve to a Person with a Company are auto-cased. Unknown senders are never guessed at — they appear in the pulse email so a human decides. Adding contacts to People is what switches the automation on for them.",
+   "module": "Cases — the Customer Ops Queue"
   },
   {
-   "q": "Which field drives stale-deal detection?",
+   "q": "Where do most cases come from?",
    "o": [
-    "closeDate",
-    "nextStepDate",
-    "lastActivityDate",
-    "updatedAt"
-   ],
-   "c": 2,
-   "e": "lastActivityDate. A blank one makes a live deal read as stale, which is why so many of our deals still show up in the stale view.",
-   "module": "Opportunities & Pipeline"
-  },
-  {
-   "q": "What must be true before a deal sits at Proposal?",
-   "o": [
-    "A meeting has happened",
-    "A formal quotation or proposal has been issued",
-    "The customer has verbally agreed",
-    "The close date is inside this quarter"
+    "Ops types every one in by hand",
+    "They are auto-created from inbound sales@ mail every 15 minutes on weekdays",
+    "The salesperson creates them from the Opportunity",
+    "They are imported nightly from Intact"
    ],
    "c": 1,
-   "e": "Proposal means the quote is in the customer's hands. That is also when the Intact quotation number goes into quoteRef and amountBasis flips to QUOTED.",
-   "module": "Opportunities & Pipeline"
+   "e": "An automation reads the sales@ mailbox every 15 minutes on weekdays and opens one case per mail thread from a known customer contact, with Received at set to the real arrival time.",
+   "module": "Cases — the Customer Ops Queue"
   }
  ]
 }
