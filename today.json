@@ -1,116 +1,56 @@
 {
- "d": 20798,
- "mode": "exam",
- "date": "Friday 11 December 2026",
+ "d": 20799,
+ "mode": "study",
+ "module": "Search, Filters & Views",
+ "date": "Saturday 12 December 2026",
  "questions": [
   {
-   "q": "Which forecast category means 'you would stake your reputation on it landing this period'?",
+   "q": "Quotes - Missing Quote Ref shows zero, but you know most proposals have no quote number on them. What should you suspect?",
    "o": [
-    "Pipeline",
-    "Best Case",
-    "Commit",
-    "Omitted"
-   ],
-   "c": 2,
-   "e": "Commit. Best Case is winnable if things go our way, Pipeline is real but earlier, Omitted is tracked deliberately outside the numbers.",
-   "module": "Opportunities & Pipeline"
-  },
-  {
-   "q": "A PO arrives for a deal sitting at Proposal. What is the trap to avoid?",
-   "o": [
-    "Updating the amount",
-    "Leaving the stage at Proposal",
-    "Adding the quote ref",
-    "Writing a note"
+    "Somebody filled them all in",
+    "The filter may be matching on empty rather than blank, or the other way round",
+    "The view is for cases, not deals",
+    "Quote refs are optional so the view is irrelevant"
    ],
    "c": 1,
-   "e": "Move it to Customer, our won stage. Left at Proposal it inflates open pipeline and keeps showing up in quote follow-up lists.",
-   "module": "Getting It Right First Time"
+   "e": "Quote references have historically been stored as an empty string rather than nothing at all, so a filter written one way can undercount badly. Cross-check the count against the number of open proposals.",
+   "module": "Search, Filters & Views"
   },
   {
-   "q": "A deal moves to Proposal. Which field is now expected on it?",
+   "q": "Which view do Customer Operations start the day on?",
    "o": [
-    "Lost reason",
-    "Quote ref",
-    "Account code",
-    "Decision role"
+    "Open Pipeline",
+    "All Open (SLA)",
+    "Resolved - Last 30 Days",
+    "Recently Added"
    ],
    "c": 1,
-   "e": "quoteRef ties the deal to the quotation or PO in Intact. Lost reason only applies when the deal is closed lost.",
-   "module": "Data Quality Rules"
+   "e": "All Open (SLA) is the live case worklist, sorted by due date so the most urgent sits at the top. Unowned and Overdue are then driven to zero.",
+   "module": "Search, Filters & Views"
   },
   {
-   "q": "A customer returns a faulty scanner under warranty. What do you create?",
+   "q": "Which of these views is meant to read zero?",
    "o": [
-    "A Case of type Return",
-    "A Case of type Technical",
-    "An Aftercare record with Service type Warranty",
-    "An Opportunity with a negative amount"
+    "Open Pipeline",
+    "Top Prizes",
+    "HOUSE - Unassigned",
+    "By Stage"
    ],
    "c": 2,
-   "e": "RMA and warranty are deliberately not case types. They go in Aftercare as a slim log with the RMA reference, because the separate technical system is the source of truth.",
-   "module": "Quote to Order"
+   "e": "HOUSE - Unassigned lists accounts with no owner and is a hygiene list. So are Open Opps - No Next Action, Data Gaps - no amount, and the Unowned and Overdue case views. Open Pipeline, Top Prizes and By Stage are working views.",
+   "module": "Search, Filters & Views"
   },
   {
-   "q": "You take a phone call that could turn into an order. When should the opportunity be created?",
+   "q": "Stale Deals is showing far more deals than you expect, including ones you spoke to this week. What is the most likely cause?",
    "o": [
-    "The same day",
-    "At the weekly review",
-    "Once a formal quote has been issued",
-    "Only if the value is above a threshold"
-   ],
-   "c": 0,
-   "e": "Same day, even as a one-liner. If it is not in the CRM it does not exist at the review - and a rough amount can be refined later.",
-   "module": "Recommended Daily Routine"
-  },
-  {
-   "q": "A case has no Received at value. What does that mean for the SLA numbers?",
-   "o": [
-    "It counts as a breach",
-    "It counts as passing",
-    "It is counted as unmeasurable",
-    "It is excluded from the case queue entirely"
-   ],
-   "c": 2,
-   "e": "Without a start time there is no clock, so the case is counted as unmeasurable rather than as a pass or a fail. It still appears in the queue and still needs working.",
-   "module": "The Weekly Picture"
-  },
-  {
-   "q": "You are about to add McLernon Computers Ltd. What do you type into search first?",
-   "o": [
-    "The full name exactly as printed on their PO",
-    "A short distinctive fragment such as mclern",
-    "Nothing — the list is short enough to scan",
-    "Their VAT number"
+    "The deals really are stale",
+    "Last Activity Date is not being filled in, so every deal looks quiet",
+    "The view is sorted wrongly",
+    "You are looking at someone else's deals"
    ],
    "c": 1,
-   "e": "A short fragment catches variants. Searching the full legal name is precisely how we ended up with McLernons and McLernon Computers as separate records.",
-   "module": "Data Quality Rules"
-  },
-  {
-   "q": "Why does a pulse button open a confirmation page instead of acting immediately?",
-   "o": [
-    "Because the CRM is slow to respond",
-    "To let you change your mind about the wording",
-    "Because Outlook Safe Links pre-fetches URLs in email and would otherwise press the button for you",
-    "Because every action needs a manager to approve it"
-   ],
-   "c": 2,
-   "e": "Microsoft Safe Links pre-fetches every URL in an email. A button that acted on the click alone would fire before you ever opened the email, so the write only happens when you press Confirm.",
-   "module": "The Pulse Emails"
-  },
-  {
-   "scenario": "A reseller tells you they are quoting a national pharmacy chain for a multi-site POS rollout, and you know another of our resellers is talking to the same chain.",
-   "q": "How do you record it?",
-   "o": [
-    "One opportunity on each reseller, and nothing else",
-    "Create the pharmacy chain as a Company so it appears in the book of business",
-    "Keep the reseller as the Company, make sure the pharmacy chain exists as an End Customer, and link both opportunities to it",
-    "Record it as a note so we do not tip off either reseller"
-   ],
-   "c": 2,
-   "e": "The resellers stay the Companies because they place the orders. The chain is an End Customer, and linking both deals to it is exactly what produces the two-horse race view.",
-   "module": "People & Companies"
+   "e": "Stale Deals reads Last Activity Date and nothing else. When that field is blank the detector flags everything - which is exactly what happened when the views were first built.",
+   "module": "Search, Filters & Views"
   }
  ]
 }
