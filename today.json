@@ -1,56 +1,56 @@
 {
- "d": 20802,
+ "d": 20803,
  "mode": "study",
- "module": "Email & the CRM",
- "date": "Tuesday 15 December 2026",
+ "module": "Quote to Order",
+ "date": "Wednesday 16 December 2026",
  "questions": [
   {
-   "q": "Why does that limitation matter for how you work?",
+   "q": "Can you rely on the Sales Transaction object for a customer's spend history?",
    "o": [
-    "It does not, you can always forward it",
-    "Anything important from an email body must be written into a Note",
-    "It means email is not useful",
-    "It means you should copy everyone on everything"
-   ],
-   "c": 1,
-   "e": "A Note is the only place the substance of an email can live in the CRM. Without it, the record proves a conversation happened but not what was agreed.",
-   "module": "Email & the CRM"
-  },
-  {
-   "q": "An email arrives at sales@ from someone who is not in People. What happens?",
-   "o": [
-    "A case is created and a person record is created",
-    "A case is created with no contact",
-    "No case is created - the sender surfaces in the Pulse email for a human to triage",
-    "The email is deleted"
+    "Yes, it is fed live from Intact",
+    "Yes, it is updated weekly",
+    "No — it is currently empty, the Intact backfill has not run",
+    "No — the object does not exist"
    ],
    "c": 2,
-   "e": "Auto-casing only fires for known contacts who are linked to a company. Unknown senders are triaged by a person, which is also the prompt to add them to People.",
-   "module": "Email & the CRM"
+   "e": "The object exists and is designed to join to Intact on the same Account code, but it has not been populated. Until the backfill runs, take the numbers from Intact.",
+   "module": "Quote to Order"
   },
   {
-   "q": "Why do we insist on the Intact document number in the email subject?",
+   "q": "A customer returns a faulty scanner under warranty. What do you create?",
    "o": [
-    "It looks professional",
-    "It is how CRM activity and the ERP transaction record are tied together",
-    "The email system requires it",
-    "It speeds up delivery"
+    "A Case of type Return",
+    "A Case of type Technical",
+    "An Aftercare record with Service type Warranty",
+    "An Opportunity with a negative amount"
    ],
-   "c": 1,
-   "e": "Intact owns money and documents; the CRM owns relationships and control. The document number in the subject is the join between the two, so a mistyped or missing number breaks the link.",
-   "module": "Email & the CRM"
+   "c": 2,
+   "e": "RMA and warranty are deliberately not case types. They go in Aftercare as a slim log with the RMA reference, because the separate technical system is the source of truth.",
+   "module": "Quote to Order"
   },
   {
-   "q": "You open a customer record and want to read an email they sent last week. What will the CRM show you?",
+   "q": "A prepay account places an order. What is issued?",
    "o": [
-    "The full message and any attachments",
-    "The subject, who was on it and when - nothing more",
-    "A summary written by the system",
-    "Nothing at all"
+    "A Sales Order confirmation",
+    "A Pro Forma, paid before anything is dispatched",
+    "An invoice on 30 day terms",
+    "A quotation"
    ],
    "c": 1,
-   "e": "The sales@ mailbox is synced with visibility set to Subject and metadata. You can see that an email happened, with whom and when, but the body and attachments are not shown in the CRM.",
-   "module": "Email & the CRM"
+   "e": "Prepay accounts get a Pro Forma for payment before dispatch. Credit accounts get a Sales Order confirmation and are invoiced on terms after dispatch.",
+   "module": "Quote to Order"
+  },
+  {
+   "q": "Where are quotes, orders, invoices and credit notes created and stored?",
+   "o": [
+    "In the CRM, on the Opportunity",
+    "In Intact — the CRM has no order object at all",
+    "In both, kept in sync automatically",
+    "In the sales@ inbox"
+   ],
+   "c": 1,
+   "e": "Intact is the system of record for money and documents. The CRM holds the relationship and the control layer. There is no order object in the CRM and you should not try to build one.",
+   "module": "Quote to Order"
   }
  ]
 }
