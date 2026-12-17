@@ -1,56 +1,56 @@
 {
- "d": 20803,
+ "d": 20804,
  "mode": "study",
- "module": "Quote to Order",
- "date": "Wednesday 16 December 2026",
+ "module": "Data Quality Rules",
+ "date": "Thursday 17 December 2026",
  "questions": [
   {
-   "q": "Can you rely on the Sales Transaction object for a customer's spend history?",
+   "q": "Why do the Data Gaps and Stale Deals views exist?",
    "o": [
-    "Yes, it is fed live from Intact",
-    "Yes, it is updated weekly",
-    "No — it is currently empty, the Intact backfill has not run",
-    "No — the object does not exist"
-   ],
-   "c": 2,
-   "e": "The object exists and is designed to join to Intact on the same Account code, but it has not been populated. Until the backfill runs, take the numbers from Intact.",
-   "module": "Quote to Order"
-  },
-  {
-   "q": "A customer returns a faulty scanner under warranty. What do you create?",
-   "o": [
-    "A Case of type Return",
-    "A Case of type Technical",
-    "An Aftercare record with Service type Warranty",
-    "An Opportunity with a negative amount"
-   ],
-   "c": 2,
-   "e": "RMA and warranty are deliberately not case types. They go in Aftercare as a slim log with the RMA reference, because the separate technical system is the source of truth.",
-   "module": "Quote to Order"
-  },
-  {
-   "q": "A prepay account places an order. What is issued?",
-   "o": [
-    "A Sales Order confirmation",
-    "A Pro Forma, paid before anything is dispatched",
-    "An invoice on 30 day terms",
-    "A quotation"
+    "To rank reps against each other",
+    "Because many open deals lack an amount and a close date, and stale ones need surfacing",
+    "To hold deals that have been closed",
+    "To list companies with no owner"
    ],
    "c": 1,
-   "e": "Prepay accounts get a Pro Forma for payment before dispatch. Credit accounts get a Sales Order confirmation and are invoiced on terms after dispatch.",
-   "module": "Quote to Order"
+   "e": "They are hygiene worklists built around the real gaps in our data. HOUSE — Unassigned is the equivalent for companies with no owner.",
+   "module": "Data Quality Rules"
   },
   {
-   "q": "Where are quotes, orders, invoices and credit notes created and stored?",
+   "q": "An email to sales@ contains a customer's decision deadline. What must happen for the CRM to hold it?",
    "o": [
-    "In the CRM, on the Opportunity",
-    "In Intact — the CRM has no order object at all",
-    "In both, kept in sync automatically",
-    "In the sales@ inbox"
+    "Nothing — the email body syncs onto the record",
+    "Someone must type it into a Note or the deal's next step",
+    "Forward the email to yourself",
+    "Attach the email to a Task"
    ],
    "c": 1,
-   "e": "Intact is the system of record for money and documents. The CRM holds the relationship and the control layer. There is no order object in the CRM and you should not try to build one.",
-   "module": "Quote to Order"
+   "e": "Synced email shows subject and participants only. If the detail is in the body, it does not exist in the CRM until a person writes it down.",
+   "module": "Data Quality Rules"
+  },
+  {
+   "q": "What does a blank accountCode on a company mean in practice?",
+   "o": [
+    "The account is dormant",
+    "The account cannot be reconciled against real orders in Intact",
+    "The account has no contacts",
+    "Nothing — it is optional metadata"
+   ],
+   "c": 1,
+   "e": "accountCode is the Intact join key. Without it the company cannot be matched to actual trading history.",
+   "module": "Data Quality Rules"
+  },
+  {
+   "q": "A deal has gone quiet and will not happen. What is the correct close?",
+   "o": [
+    "Delete it so it stops cluttering the pipeline",
+    "Leave it at Proposal in case they come back",
+    "Move it to Closed Lost and set a lostReason",
+    "Set the close date a year out"
+   ],
+   "c": 2,
+   "e": "Closed Lost with a reason. A closed lost deal can always be reopened if the customer returns, and the reason is what makes win-rate analysis possible.",
+   "module": "Data Quality Rules"
   }
  ]
 }
