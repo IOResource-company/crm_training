@@ -1,56 +1,116 @@
 {
- "d": 20804,
- "mode": "study",
- "module": "Data Quality Rules",
- "date": "Thursday 17 December 2026",
+ "d": 20805,
+ "mode": "exam",
+ "date": "Friday 18 December 2026",
  "questions": [
   {
-   "q": "Why do the Data Gaps and Stale Deals views exist?",
+   "q": "You quote a customer today. Which field changes to QUOTED?",
    "o": [
-    "To rank reps against each other",
-    "Because many open deals lack an amount and a close date, and stale ones need surfacing",
-    "To hold deals that have been closed",
-    "To list companies with no owner"
+    "forecastCategory",
+    "amountBasis",
+    "quoteRef",
+    "probability"
    ],
    "c": 1,
-   "e": "They are hygiene worklists built around the real gaps in our data. HOUSE — Unassigned is the equivalent for companies with no owner.",
-   "module": "Data Quality Rules"
+   "e": "amountBasis moves from ESTIMATED to QUOTED. At the same time put the quotation number in quoteRef and move the stage to Proposal.",
+   "module": "Opportunities & Pipeline"
   },
   {
-   "q": "An email to sales@ contains a customer's decision deadline. What must happen for the CRM to hold it?",
+   "q": "Which of these are genuine duplicate records in our CRM today?",
    "o": [
-    "Nothing — the email body syncs onto the record",
-    "Someone must type it into a Note or the deal's next step",
-    "Forward the email to yourself",
-    "Attach the email to a Task"
+    "Zebra and Zebra Technologies",
+    "STL Technology Solutions twice, Qualcom twice, McLernons vs McLernon Computers, Touchstore vs TouchStore",
+    "There are no duplicates",
+    "Every company created before July 2026"
    ],
    "c": 1,
-   "e": "Synced email shows subject and participants only. If the detail is in the body, it does not exist in the CRM until a person writes it down.",
-   "module": "Data Quality Rules"
+   "e": "All four pairs are live. When several records match, use the one already holding the open opportunities and never split a rep's deals across twins.",
+   "module": "People & Companies"
   },
   {
-   "q": "What does a blank accountCode on a company mean in practice?",
+   "q": "Which two views should read zero every morning?",
    "o": [
-    "The account is dormant",
-    "The account cannot be reconciled against real orders in Intact",
-    "The account has no contacts",
-    "Nothing — it is optional metadata"
-   ],
-   "c": 1,
-   "e": "accountCode is the Intact join key. Without it the company cannot be matched to actual trading history.",
-   "module": "Data Quality Rules"
-  },
-  {
-   "q": "A deal has gone quiet and will not happen. What is the correct close?",
-   "o": [
-    "Delete it so it stops cluttering the pipeline",
-    "Leave it at Proposal in case they come back",
-    "Move it to Closed Lost and set a lostReason",
-    "Set the close date a year out"
+    "Escalated and Waiting – Supplier",
+    "All Open (SLA) and Resolved — Last 30 Days",
+    "Unowned cases and Overdue cases",
+    "Open cases (by status) and the Command Centre"
    ],
    "c": 2,
-   "e": "Closed Lost with a reason. A closed lost deal can always be reopened if the customer returns, and the reason is what makes win-rate analysis possible.",
-   "module": "Data Quality Rules"
+   "e": "Unowned cases means somebody has to claim it; Overdue cases means it has to be cleared or escalated. When both read zero, the queue is under control.",
+   "module": "Cases — the Customer Ops Queue"
+  },
+  {
+   "q": "How long does a comment keep appearing under its item in the pulse?",
+   "o": [
+    "24 hours",
+    "Until the next pulse is sent",
+    "Until the item is resolved, won or lost",
+    "Until someone deletes it"
+   ],
+   "c": 2,
+   "e": "Comments are sticky. A case comment renders until the case is resolved; a deal comment until the deal is Won or Lost. Snoozing a case or pushing a deal's date no longer hides it.",
+   "module": "The Pulse Emails"
+  },
+  {
+   "q": "Which pulse button will not let you finish without picking a reason?",
+   "o": [
+    "Won",
+    "Lost",
+    "Snooze +3d",
+    "Handled - hide"
+   ],
+   "c": 1,
+   "e": "The Lost confirm page requires a reason from the list: price, lead time, lost to competitor, no budget, no decision, stalled or other. Free text is optional and is kept as a comment.",
+   "module": "The Pulse Emails"
+  },
+  {
+   "q": "Which Claude app can connect to our CRM?",
+   "o": [
+    "The web app at claude.ai",
+    "The Claude desktop app",
+    "Claude Code",
+    "All of them"
+   ],
+   "c": 2,
+   "e": "Claude Code. The connector screens in the desktop and web apps authenticate differently and will not accept this kind of credential.",
+   "module": "CRM in Claude"
+  },
+  {
+   "q": "What does this access cover?",
+   "o": [
+    "Only the accounts you own",
+    "Only what you can see in the CRM screens",
+    "The whole workspace, read and write",
+    "Read-only access to everything"
+   ],
+   "c": 2,
+   "e": "The whole workspace, both read and write. It is not narrowed by your role in the interface, which is why it is only given to people trusted with all of it.",
+   "module": "CRM in Claude"
+  },
+  {
+   "q": "An email arrives at sales@ from someone who is not in People. What happens?",
+   "o": [
+    "A case is created and a person record is created",
+    "A case is created with no contact",
+    "No case is created - the sender surfaces in the Pulse email for a human to triage",
+    "The email is deleted"
+   ],
+   "c": 2,
+   "e": "Auto-casing only fires for known contacts who are linked to a company. Unknown senders are triaged by a person, which is also the prompt to add them to People.",
+   "module": "Email & the CRM"
+  },
+  {
+   "scenario": "You quoted a reseller three weeks ago for a scanner refresh. Two chases by email, no reply. The contact is still answering the phone but says the client has not decided. You are heading into a busy fortnight on the road.",
+   "q": "What is the best CRM action?",
+   "o": [
+    "Move the deal to Closed Lost with lostReason Stalled",
+    "Set Outreach Cadence to Quote follow-up, push nextStepDate out honestly, and stamp lastActivityDate",
+    "Leave it alone until they come back to you",
+    "Drop the amount to zero so it stops skewing the forecast"
+   ],
+   "c": 1,
+   "e": "It is not dead - it is undecided, and you will be busy. The cadence lays out four timed Tasks so the chases still happen; an honest next-step date and a fresh lastActivityDate keep the deal out of the overdue and stale lists without lying about it.",
+   "module": "Common Daily Workflows"
   }
  ]
 }
