@@ -1,56 +1,56 @@
 {
- "d": 20808,
+ "d": 20809,
  "mode": "study",
- "module": "Common Daily Workflows",
- "date": "Monday 21 December 2026",
+ "module": "The Pulse Emails",
+ "date": "Tuesday 22 December 2026",
  "questions": [
   {
-   "q": "You spoke to a contact who is not yet in People. Why does it matter?",
+   "q": "How often does the Ops Pulse arrive?",
    "o": [
-    "It does not - the email is stored anyway",
-    "Their email history is stored but shows on no record until the person exists",
-    "The CRM will reject the email",
-    "It blocks the opportunity from being created"
+    "Once a week, on Monday",
+    "Twice a day on weekdays - morning and evening",
+    "Once a day, in the early afternoon",
+    "Only when there is an overdue case"
    ],
    "c": 1,
-   "e": "The mail is captured, but with no matching person it attaches to nothing. Two clicks - name, email, company - and the whole thread appears on the record.",
-   "module": "Common Daily Workflows"
+   "e": "The Ops Pulse runs twice every weekday, in the morning and again in the evening. The evening edition shows what is still on the board to clear first thing tomorrow.",
+   "module": "The Pulse Emails"
   },
   {
-   "q": "What does the Quote follow-up cadence actually do?",
+   "q": "Which edition of the Sales Pulse carries the data-quality audit and a pipeline attachment?",
    "o": [
-    "Sends four emails to the customer automatically",
-    "Creates four timed Tasks over about two weeks that you action yourself",
-    "Moves the deal through stages automatically",
-    "Notifies the customer that the quote expires"
+    "Monday's",
+    "Wednesday's",
+    "Friday's",
+    "Every edition"
    ],
-   "c": 1,
-   "e": "Four touches over about two weeks - email, call, email, break-up - created as Tasks with due dates and a paste-in template. It never emails the prospect; you send each one from Outlook.",
-   "module": "Common Daily Workflows"
+   "c": 0,
+   "e": "Monday's Sales Pulse adds the weekly data check: a line-by-line pipeline file attached, a per-stage reconciliation, and AI timing proposals with a one-tap Apply.",
+   "module": "The Pulse Emails"
   },
   {
-   "q": "You are closing a deal as lost. What must you not do?",
+   "q": "Why does a pulse button open a confirmation page instead of acting immediately?",
    "o": [
-    "Set lostReason",
-    "Blank out the amount and close date",
-    "Set competitorDisplaced if we lost to a competitor",
-    "Clear the next step"
+    "Because the CRM is slow to respond",
+    "To let you change your mind about the wording",
+    "Because Outlook Safe Links pre-fetches URLs in email and would otherwise press the button for you",
+    "Because every action needs a manager to approve it"
    ],
-   "c": 1,
-   "e": "Leave the amount and close date exactly as they were. They are the raw material for win-rate and pricing analysis - blanking them destroys the evidence.",
-   "module": "Common Daily Workflows"
+   "c": 2,
+   "e": "Microsoft Safe Links pre-fetches every URL in an email. A button that acted on the click alone would fire before you ever opened the email, so the write only happens when you press Confirm.",
+   "module": "The Pulse Emails"
   },
   {
-   "q": "When does the quote follow-up cadence stop on its own?",
+   "q": "In the Tuesday pipeline sweep, which source wins on a deal's amount and probability?",
    "o": [
-    "Never - you must always stop it manually",
-    "When the customer replies, the deal advances a stage, or it is won or lost",
-    "After 30 days",
-    "When the close date passes"
+    "The CRM always wins",
+    "The rep's pipeline spreadsheet wins",
+    "Whichever was edited most recently",
+    "Neither - the row is flagged for review"
    ],
    "c": 1,
-   "e": "It auto-stops on a reply, a stage advance, a win or a loss, or when all the steps have elapsed. You can also set Cadence Status to Stopped by hand.",
-   "module": "Common Daily Workflows"
+   "e": "The sheet wins on amount, probability and next step. The CRM wins on stage and close date, so the sweep never invents a speculative date or silently moves a deal's stage.",
+   "module": "The Pulse Emails"
   }
  ]
 }
