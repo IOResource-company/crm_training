@@ -1,56 +1,56 @@
 {
- "d": 20809,
+ "d": 20810,
  "mode": "study",
- "module": "The Pulse Emails",
- "date": "Tuesday 22 December 2026",
+ "module": "Recommended Daily Routine",
+ "date": "Wednesday 23 December 2026",
  "questions": [
   {
-   "q": "How often does the Ops Pulse arrive?",
+   "q": "What happens to the actions agreed at the weekly sales meeting?",
    "o": [
-    "Once a week, on Monday",
-    "Twice a day on weekdays - morning and evening",
-    "Once a day, in the early afternoon",
-    "Only when there is an overdue case"
+    "They stay in the minutes document",
+    "They become Tasks in the CRM and appear in the Sales Pulse",
+    "They are emailed round as a list",
+    "They become new opportunities"
    ],
    "c": 1,
-   "e": "The Ops Pulse runs twice every weekday, in the morning and again in the evening. The evening edition shows what is still on the board to clear first thing tomorrow.",
-   "module": "The Pulse Emails"
+   "e": "The minutes are ingested into the CRM as Tasks grouped by owner, and they render in the Sales Pulse with Done, Carry and Answer buttons.",
+   "module": "Recommended Daily Routine"
   },
   {
-   "q": "Which edition of the Sales Pulse carries the data-quality audit and a pipeline attachment?",
+   "q": "What is produced on Friday from the sales@ mailbox?",
    "o": [
-    "Monday's",
-    "Wednesday's",
-    "Friday's",
-    "Every edition"
+    "A weekly mail digest document filed in the Weekly Summaries folder",
+    "A bulk update to every opportunity",
+    "A pipeline sweep of the reps' spreadsheets",
+    "The data-quality audit"
    ],
    "c": 0,
-   "e": "Monday's Sales Pulse adds the weekly data check: a line-by-line pipeline file attached, a per-stage reconciliation, and AI timing proposals with a one-tap Apply.",
-   "module": "The Pulse Emails"
+   "e": "The Friday weekly mail digest summarises orders received, supplier orders and deliveries into a document. It is read-only - it never writes to the CRM. The audit is Monday's and the sweep is Tuesday's.",
+   "module": "Recommended Daily Routine"
   },
   {
-   "q": "Why does a pulse button open a confirmation page instead of acting immediately?",
+   "q": "How quickly should a new inbound customer item be acknowledged?",
    "o": [
-    "Because the CRM is slow to respond",
-    "To let you change your mind about the wording",
-    "Because Outlook Safe Links pre-fetches URLs in email and would otherwise press the button for you",
-    "Because every action needs a manager to approve it"
+    "Within 1 working hour, or 15 minutes if it is urgent",
+    "By the end of the day",
+    "Within 4 working hours",
+    "Within one working day"
    ],
-   "c": 2,
-   "e": "Microsoft Safe Links pre-fetches every URL in an email. A button that acted on the click alone would fire before you ever opened the email, so the write only happens when you press Confirm.",
-   "module": "The Pulse Emails"
+   "c": 0,
+   "e": "Acknowledge within 1 working hour, 15 minutes for an urgent operational problem. The first meaningful response follows within 4 working hours.",
+   "module": "Recommended Daily Routine"
   },
   {
-   "q": "In the Tuesday pipeline sweep, which source wins on a deal's amount and probability?",
+   "q": "What are the four things every open opportunity must have?",
    "o": [
-    "The CRM always wins",
-    "The rep's pipeline spreadsheet wins",
-    "Whichever was edited most recently",
-    "Neither - the row is flagged for review"
+    "Owner, priority, tier and vertical",
+    "Amount, stage, next step and next step date",
+    "Quote ref, contact, competitor and lead source",
+    "Close date, probability, forecast category and weighted value"
    ],
    "c": 1,
-   "e": "The sheet wins on amount, probability and next step. The CRM wins on stage and close date, so the sweep never invents a speculative date or silently moves a deal's stage.",
-   "module": "The Pulse Emails"
+   "e": "Amount, stage, next step and date. With those four in place the pipeline is readable and the forecast is possible; without them the deal is not really in the active pipeline.",
+   "module": "Recommended Daily Routine"
   }
  ]
 }
