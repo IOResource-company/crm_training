@@ -1,56 +1,56 @@
 {
- "d": 20810,
+ "d": 20811,
  "mode": "study",
- "module": "Recommended Daily Routine",
- "date": "Wednesday 23 December 2026",
+ "module": "Getting It Right First Time",
+ "date": "Thursday 24 December 2026",
  "questions": [
   {
-   "q": "What happens to the actions agreed at the weekly sales meeting?",
+   "q": "Where does an order live once it is placed?",
    "o": [
-    "They stay in the minutes document",
-    "They become Tasks in the CRM and appear in the Sales Pulse",
-    "They are emailed round as a list",
-    "They become new opportunities"
+    "The CRM opportunity record",
+    "Intact ERP",
+    "The sales@ inbox",
+    "A note on the company"
    ],
    "c": 1,
-   "e": "The minutes are ingested into the CRM as Tasks grouped by owner, and they render in the Sales Pulse with Done, Carry and Answer buttons.",
-   "module": "Recommended Daily Routine"
+   "e": "Intact is the system of record for orders, stock and invoicing. The CRM holds the pursuit; quoteRef and accountCode are how the two tie together.",
+   "module": "Getting It Right First Time"
   },
   {
-   "q": "What is produced on Friday from the sales@ mailbox?",
+   "q": "Why is a blank lostReason a real problem?",
    "o": [
-    "A weekly mail digest document filed in the Weekly Summaries folder",
-    "A bulk update to every opportunity",
-    "A pipeline sweep of the reps' spreadsheets",
-    "The data-quality audit"
+    "The deal cannot be reopened",
+    "The record will be deleted",
+    "We lose the pattern of why we lose — price, lead time, competitor",
+    "The stage will not save"
    ],
-   "c": 0,
-   "e": "The Friday weekly mail digest summarises orders received, supplier orders and deliveries into a document. It is read-only - it never writes to the CRM. The audit is Monday's and the sweep is Tuesday's.",
-   "module": "Recommended Daily Routine"
+   "c": 2,
+   "e": "Lost reasons are the cheapest market research we get. Patterns in Price and Lead Time go straight into supplier conversations, and nothing else in the CRM records them.",
+   "module": "Getting It Right First Time"
   },
   {
-   "q": "How quickly should a new inbound customer item be acknowledged?",
+   "q": "Which of these is the safest way to avoid creating a duplicate company?",
    "o": [
-    "Within 1 working hour, or 15 minutes if it is urgent",
-    "By the end of the day",
-    "Within 4 working hours",
-    "Within one working day"
-   ],
-   "c": 0,
-   "e": "Acknowledge within 1 working hour, 15 minutes for an urgent operational problem. The first meaningful response follows within 4 working hours.",
-   "module": "Recommended Daily Routine"
-  },
-  {
-   "q": "What are the four things every open opportunity must have?",
-   "o": [
-    "Owner, priority, tier and vertical",
-    "Amount, stage, next step and next step date",
-    "Quote ref, contact, competitor and lead source",
-    "Close date, probability, forecast category and weighted value"
+    "Search the full legal name from their PO",
+    "Search a short distinctive fragment and a couple of variants",
+    "Scroll the Companies list alphabetically",
+    "Ask a colleague if they remember the customer"
    ],
    "c": 1,
-   "e": "Amount, stage, next step and date. With those four in place the pipeline is readable and the forecast is possible; without them the deal is not really in the active pipeline.",
-   "module": "Recommended Daily Routine"
+   "e": "Short fragments catch variants in spacing, plurals and capitalisation — which is where the duplicate pairs already in the data differ from each other.",
+   "module": "Getting It Right First Time"
+  },
+  {
+   "q": "You are logging a deal where a reseller is supplying kit to a large grocery chain. What goes in Company?",
+   "o": [
+    "The grocery chain",
+    "The reseller we invoice",
+    "Whichever is bigger",
+    "Both, separated by a slash"
+   ],
+   "c": 1,
+   "e": "Company is the trade account we invoice. The grocery chain goes in End Customer, which is what lets competing resellers chasing the same site roll up in one view.",
+   "module": "Getting It Right First Time"
   }
  ]
 }
