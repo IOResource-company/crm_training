@@ -1,56 +1,116 @@
 {
- "d": 20811,
- "mode": "study",
- "module": "Getting It Right First Time",
- "date": "Thursday 24 December 2026",
+ "d": 20812,
+ "mode": "exam",
+ "date": "Friday 25 December 2026",
  "questions": [
   {
-   "q": "Where does an order live once it is placed?",
+   "q": "How often does the CRM check inbound sales@ mail and create Cases?",
    "o": [
-    "The CRM opportunity record",
-    "Intact ERP",
-    "The sales@ inbox",
-    "A note on the company"
+    "Once a night",
+    "Every 15 minutes during the working day on weekdays",
+    "Only when someone presses a button",
+    "In real time, always"
    ],
    "c": 1,
-   "e": "Intact is the system of record for orders, stock and invoicing. The CRM holds the pursuit; quoteRef and accountCode are how the two tie together.",
-   "module": "Getting It Right First Time"
+   "e": "The ingest runs every 15 minutes through working hours on weekdays. It creates one case per email thread, so a running conversation does not create duplicates.",
+   "module": "Email & the CRM"
   },
   {
-   "q": "Why is a blank lostReason a real problem?",
+   "q": "Which field drives stale-deal detection?",
    "o": [
-    "The deal cannot be reopened",
-    "The record will be deleted",
-    "We lose the pattern of why we lose — price, lead time, competitor",
-    "The stage will not save"
+    "closeDate",
+    "nextStepDate",
+    "lastActivityDate",
+    "updatedAt"
    ],
    "c": 2,
-   "e": "Lost reasons are the cheapest market research we get. Patterns in Price and Lead Time go straight into supplier conversations, and nothing else in the CRM records them.",
-   "module": "Getting It Right First Time"
+   "e": "lastActivityDate. A blank one makes a live deal read as stale, which is why so many of our deals still show up in the stale view.",
+   "module": "Opportunities & Pipeline"
   },
   {
-   "q": "Which of these is the safest way to avoid creating a duplicate company?",
+   "q": "Claude offers to update the next step on twenty-three opportunities at once. What is the right move?",
    "o": [
-    "Search the full legal name from their PO",
-    "Search a short distinctive fragment and a couple of variants",
-    "Scroll the Companies list alphabetically",
-    "Ask a colleague if they remember the customer"
+    "Let it run - that is the point of connecting it",
+    "Ask it to list the records and the exact change, then confirm",
+    "Refuse and do them all by hand",
+    "Run it and check the Sales Pulse tomorrow"
    ],
    "c": 1,
-   "e": "Short fragments catch variants in spacing, plurals and capitalisation — which is where the duplicate pairs already in the data differ from each other.",
-   "module": "Getting It Right First Time"
+   "e": "It has full write access, so a wrong bulk change is a real mess. Read the list first, then let it proceed.",
+   "module": "CRM in Claude"
   },
   {
-   "q": "You are logging a deal where a reseller is supplying kit to a large grocery chain. What goes in Company?",
+   "q": "What does this access cover?",
    "o": [
-    "The grocery chain",
-    "The reseller we invoice",
-    "Whichever is bigger",
-    "Both, separated by a slash"
+    "Only the accounts you own",
+    "Only what you can see in the CRM screens",
+    "The whole workspace, read and write",
+    "Read-only access to everything"
+   ],
+   "c": 2,
+   "e": "The whole workspace, both read and write. It is not narrowed by your role in the interface, which is why it is only given to people trusted with all of it.",
+   "module": "CRM in Claude"
+  },
+  {
+   "q": "Quotes - Missing Quote Ref shows zero, but you know most proposals have no quote number on them. What should you suspect?",
+   "o": [
+    "Somebody filled them all in",
+    "The filter may be matching on empty rather than blank, or the other way round",
+    "The view is for cases, not deals",
+    "Quote refs are optional so the view is irrelevant"
    ],
    "c": 1,
-   "e": "Company is the trade account we invoice. The grocery chain goes in End Customer, which is what lets competing resellers chasing the same site roll up in one view.",
-   "module": "Getting It Right First Time"
+   "e": "Quote references have historically been stored as an empty string rather than nothing at all, so a filter written one way can undercount badly. Cross-check the count against the number of open proposals.",
+   "module": "Search, Filters & Views"
+  },
+  {
+   "q": "Where do most cases come from?",
+   "o": [
+    "Ops types every one in by hand",
+    "They are auto-created from inbound sales@ mail every 15 minutes on weekdays",
+    "The salesperson creates them from the Opportunity",
+    "They are imported nightly from Intact"
+   ],
+   "c": 1,
+   "e": "An automation reads the sales@ mailbox every 15 minutes on weekdays and opens one case per mail thread from a known customer contact, with Received at set to the real arrival time.",
+   "module": "Cases — the Customer Ops Queue"
+  },
+  {
+   "q": "Which of these views is meant to read zero?",
+   "o": [
+    "Open Pipeline",
+    "Top Prizes",
+    "HOUSE - Unassigned",
+    "By Stage"
+   ],
+   "c": 2,
+   "e": "HOUSE - Unassigned lists accounts with no owner and is a hygiene list. So are Open Opps - No Next Action, Data Gaps - no amount, and the Unowned and Overdue case views. Open Pipeline, Top Prizes and By Stage are working views.",
+   "module": "Search, Filters & Views"
+  },
+  {
+   "q": "Which two views should a Customer Operations day start and end on?",
+   "o": [
+    "Top Prizes and Open Pipeline",
+    "Unowned cases and Overdue cases",
+    "Going Quiet and Win-Back",
+    "Kill the Zebra and Data Gaps"
+   ],
+   "c": 1,
+   "e": "Drive Unowned cases and Overdue cases to zero at the start of the day, and check both again at the end. The Ops Pulse gives you the same picture in email form.",
+   "module": "Recommended Daily Routine"
+  },
+  {
+   "scenario": "An enquiry arrives from somebody at McLernon Computers. You search McLernon and get two company records: one with several open opportunities and a Sales Rep set, one nearly empty.",
+   "q": "What do you do?",
+   "o": [
+    "Create a third record with the exact legal name so it is finally correct",
+    "Use the record that already holds the open opportunities, and flag the duplicate",
+    "Use the empty one because it is cleaner",
+    "Put the new deal on the empty record and move the old deals across yourself"
+   ],
+   "c": 1,
+   "e": "Prefer the record already carrying the open work, else the one with a Sales Rep. Never split one rep's deals across twins, and never solve a duplicate by adding a third.",
+   "module": "People & Companies"
   }
  ]
 }
