@@ -1,56 +1,56 @@
 {
- "d": 20816,
+ "d": 20817,
  "mode": "study",
- "module": "CRM in Claude",
- "date": "Tuesday 29 December 2026",
+ "module": "Getting Started",
+ "date": "Wednesday 30 December 2026",
  "questions": [
   {
-   "q": "Claude offers to update the next step on twenty-three opportunities at once. What is the right move?",
+   "q": "What sits in front of the CRM login page?",
    "o": [
-    "Let it run - that is the point of connecting it",
-    "Ask it to list the records and the exact change, then confirm",
-    "Refuse and do them all by hand",
-    "Run it and check the Sales Pulse tomorrow"
+    "Nothing, it is open to the internet",
+    "Cloudflare Access, which only admits identities ending in @ioresource.com",
+    "A VPN you must install",
+    "Intact single sign-on"
    ],
    "c": 1,
-   "e": "It has full write access, so a wrong bulk change is a real mess. Read the list first, then let it proceed.",
-   "module": "CRM in Claude"
+   "e": "There are two gates: Cloudflare Access first, then Twenty's own sign-in. A restricted-to-members message is the Cloudflare layer, not the CRM.",
+   "module": "Getting Started"
   },
   {
-   "q": "A colleague asks you to send them your access so they can try it. What do you do?",
+   "q": "What is the join key that ties the mailbox, the CRM and Intact together?",
    "o": [
-    "Send it - they work here too",
-    "Send it but ask them not to share it further",
-    "Point them at Stephen for their own",
-    "Set it up on their machine using yours"
+    "The customer's company name",
+    "The quotation, pro forma or order number in the email subject",
+    "The account tier",
+    "The sales rep code"
+   ],
+   "c": 1,
+   "e": "The document number in the subject line is how an email links itself to the right record. It is the cheapest integration we have.",
+   "module": "Getting Started"
+  },
+  {
+   "q": "You log in and see sample records about Google, Pets and Rockets. What has happened?",
+   "o": [
+    "The CRM has been reset",
+    "You are in a stray demo workspace; switch to IOResource from the workspace menu at the top-left",
+    "Somebody imported test data into our workspace",
+    "Your account has no permissions yet"
+   ],
+   "c": 1,
+   "e": "A stray Twenty demo workspace has appeared on first login before. Our workspace has Companies, People, Opportunities, End Customers and Cases in the sidebar.",
+   "module": "Getting Started"
+  },
+  {
+   "q": "Which sidebar entry holds the businesses the equipment is ultimately for?",
+   "o": [
+    "Companies",
+    "People",
+    "End Customers",
+    "Sales Transactions"
    ],
    "c": 2,
-   "e": "Individual access is the whole point: it lets one person be withdrawn without re-issuing everyone else's.",
-   "module": "CRM in Claude"
-  },
-  {
-   "q": "You think someone else may have seen your credential. What do you do?",
-   "o": [
-    "Watch for anything odd and report it if it happens",
-    "Tell Stephen straight away",
-    "Change your CRM password",
-    "Nothing, it is probably fine"
-   ],
-   "c": 1,
-   "e": "Report it immediately so it can be withdrawn and replaced. Nobody minds a false alarm; waiting for evidence is the expensive option.",
-   "module": "CRM in Claude"
-  },
-  {
-   "q": "How do you get CRM access inside Claude?",
-   "o": [
-    "Set it up yourself from the CRM settings",
-    "Ask Stephen - it is issued per person",
-    "Use a shared team login",
-    "It is switched on for everyone by default"
-   ],
-   "c": 1,
-   "e": "It is issued individually by the administrator, with the setup instructions supplied alongside it. There is no self-service and no shared login.",
-   "module": "CRM in Claude"
+   "e": "Companies are who we sell to. End Customers are who the kit is for, so competing resellers' deals can roll up under one of them.",
+   "module": "Getting Started"
   }
  ]
 }
