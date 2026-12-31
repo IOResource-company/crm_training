@@ -1,56 +1,56 @@
 {
- "d": 20817,
+ "d": 20818,
  "mode": "study",
- "module": "Getting Started",
- "date": "Wednesday 30 December 2026",
+ "module": "People & Companies",
+ "date": "Thursday 31 December 2026",
  "questions": [
   {
-   "q": "What sits in front of the CRM login page?",
+   "q": "Which of these are genuine duplicate records in our CRM today?",
    "o": [
-    "Nothing, it is open to the internet",
-    "Cloudflare Access, which only admits identities ending in @ioresource.com",
-    "A VPN you must install",
-    "Intact single sign-on"
+    "Zebra and Zebra Technologies",
+    "STL Technology Solutions twice, Qualcom twice, McLernons vs McLernon Computers, Touchstore vs TouchStore",
+    "There are no duplicates",
+    "Every company created before July 2026"
    ],
    "c": 1,
-   "e": "There are two gates: Cloudflare Access first, then Twenty's own sign-in. A restricted-to-members message is the Cloudflare layer, not the CRM.",
-   "module": "Getting Started"
+   "e": "All four pairs are live. When several records match, use the one already holding the open opportunities and never split a rep's deals across twins.",
+   "module": "People & Companies"
   },
   {
-   "q": "What is the join key that ties the mailbox, the CRM and Intact together?",
+   "q": "Which field tells you who really owns an account?",
    "o": [
-    "The customer's company name",
-    "The quotation, pro forma or order number in the email subject",
-    "The account tier",
-    "The sales rep code"
+    "Account Owner",
+    "Sales Rep",
+    "Created By",
+    "Account Tier"
    ],
    "c": 1,
-   "e": "The document number in the subject line is how an email links itself to the right record. It is the cheapest integration we have.",
-   "module": "Getting Started"
+   "e": "Sales Rep is the single field that decides whose book, whose pipeline and whose pulse email an account belongs to.",
+   "module": "People & Companies"
   },
   {
-   "q": "You log in and see sample records about Google, Pets and Rockets. What has happened?",
+   "q": "What is the Account Code on a company record?",
    "o": [
-    "The CRM has been reset",
-    "You are in a stray demo workspace; switch to IOResource from the workspace menu at the top-left",
-    "Somebody imported test data into our workspace",
-    "Your account has no permissions yet"
+    "An internal CRM identifier",
+    "The Intact A/C code, which joins the CRM record to the ERP",
+    "The company registration number",
+    "The sales rep's initials"
    ],
    "c": 1,
-   "e": "A stray Twenty demo workspace has appeared on first login before. Our workspace has Companies, People, Opportunities, End Customers and Cases in the sidebar.",
-   "module": "Getting Started"
+   "e": "It is the join key. Without it, what the account has actually bought can never be tied back to the CRM record.",
+   "module": "People & Companies"
   },
   {
-   "q": "Which sidebar entry holds the businesses the equipment is ultimately for?",
+   "q": "A brand new logo has been created but has not ordered yet. What Account Status?",
    "o": [
-    "Companies",
-    "People",
-    "End Customers",
-    "Sales Transactions"
+    "ACTIVE",
+    "DORMANT",
+    "LAPSED",
+    "PROSPECT"
    ],
-   "c": 2,
-   "e": "Companies are who we sell to. End Customers are who the kit is for, so competing resellers' deals can roll up under one of them.",
-   "module": "Getting Started"
+   "c": 3,
+   "e": "Prospect until the first order lands, then Active. Dormant and Lapsed are accounts that used to trade and stopped.",
+   "module": "People & Companies"
   }
  ]
 }
