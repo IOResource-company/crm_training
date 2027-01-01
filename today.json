@@ -1,56 +1,116 @@
 {
- "d": 20818,
- "mode": "study",
- "module": "People & Companies",
- "date": "Thursday 31 December 2026",
+ "d": 20819,
+ "mode": "exam",
+ "date": "Friday 1 January 2027",
  "questions": [
   {
-   "q": "Which of these are genuine duplicate records in our CRM today?",
+   "q": "What is weighted pipeline?",
    "o": [
-    "Zebra and Zebra Technologies",
-    "STL Technology Solutions twice, Qualcom twice, McLernons vs McLernon Computers, Touchstore vs TouchStore",
-    "There are no duplicates",
-    "Every company created before July 2026"
+    "The total value of all open deals",
+    "Amount multiplied by probability, summed across open deals",
+    "The value of deals in Commit only",
+    "Last quarter's revenue"
    ],
    "c": 1,
-   "e": "All four pairs are live. When several records match, use the one already holding the open opportunities and never split a rep's deals across twins.",
-   "module": "People & Companies"
+   "e": "Weighted value is amount multiplied by probability. It is the risk-adjusted view and is always smaller than raw open pipeline - and it excludes any deal with no amount or no probability.",
+   "module": "The Weekly Picture"
   },
   {
-   "q": "Which field tells you who really owns an account?",
+   "q": "Which of these is the safest way to avoid creating a duplicate company?",
    "o": [
-    "Account Owner",
-    "Sales Rep",
-    "Created By",
-    "Account Tier"
+    "Search the full legal name from their PO",
+    "Search a short distinctive fragment and a couple of variants",
+    "Scroll the Companies list alphabetically",
+    "Ask a colleague if they remember the customer"
    ],
    "c": 1,
-   "e": "Sales Rep is the single field that decides whose book, whose pipeline and whose pulse email an account belongs to.",
-   "module": "People & Companies"
+   "e": "Short fragments catch variants in spacing, plurals and capitalisation — which is where the duplicate pairs already in the data differ from each other.",
+   "module": "Getting It Right First Time"
   },
   {
-   "q": "What is the Account Code on a company record?",
+   "q": "An email to sales@ contains a customer's decision deadline. What must happen for the CRM to hold it?",
    "o": [
-    "An internal CRM identifier",
-    "The Intact A/C code, which joins the CRM record to the ERP",
-    "The company registration number",
-    "The sales rep's initials"
+    "Nothing — the email body syncs onto the record",
+    "Someone must type it into a Note or the deal's next step",
+    "Forward the email to yourself",
+    "Attach the email to a Task"
    ],
    "c": 1,
-   "e": "It is the join key. Without it, what the account has actually bought can never be tied back to the CRM record.",
-   "module": "People & Companies"
+   "e": "Synced email shows subject and participants only. If the detail is in the body, it does not exist in the CRM until a person writes it down.",
+   "module": "Data Quality Rules"
   },
   {
-   "q": "A brand new logo has been created but has not ordered yet. What Account Status?",
+   "q": "You are about to add McLernon Computers Ltd. What do you type into search first?",
    "o": [
-    "ACTIVE",
-    "DORMANT",
-    "LAPSED",
-    "PROSPECT"
+    "The full name exactly as printed on their PO",
+    "A short distinctive fragment such as mclern",
+    "Nothing — the list is short enough to scan",
+    "Their VAT number"
    ],
-   "c": 3,
-   "e": "Prospect until the first order lands, then Active. Dormant and Lapsed are accounts that used to trade and stopped.",
-   "module": "People & Companies"
+   "c": 1,
+   "e": "A short fragment catches variants. Searching the full legal name is precisely how we ended up with McLernons and McLernon Computers as separate records.",
+   "module": "Data Quality Rules"
+  },
+  {
+   "q": "Which set of fields feeds the Kill the Zebra view?",
+   "o": [
+    "leadSource and vertical",
+    "displacementTarget, competitorDisplaced, priceExceptionStatus and vertical",
+    "quoteRef and amountBasis",
+    "forecastCategory and probability"
+   ],
+   "c": 1,
+   "e": "Those four turn a displacement play from a story in someone's head into a countable deal on the scoreboard.",
+   "module": "Opportunities & Pipeline"
+  },
+  {
+   "q": "Where do you find the median acknowledgement and first-response times?",
+   "o": [
+    "On the Command Centre dashboard",
+    "In the Ops Pulse email",
+    "In the Cases list footer",
+    "In the Sales Pulse"
+   ],
+   "c": 1,
+   "e": "The SLA medians are calculated in the twice-daily Ops Pulse. The dashboard widget types on our version cannot compute differences between timestamps.",
+   "module": "The Weekly Picture"
+  },
+  {
+   "q": "How do you assign the owner of a new opportunity?",
+   "o": [
+    "Pick your name in the Owner field on the deal",
+    "Set the salesRep field on the linked company",
+    "The creator is automatically the owner",
+    "Ask an administrator"
+   ],
+   "c": 1,
+   "e": "There is nothing meaningful to assign on the deal. Ownership derives from the company's salesRep, so that is the field to get right.",
+   "module": "Common Daily Workflows"
+  },
+  {
+   "q": "What does a blank accountCode on a company mean in practice?",
+   "o": [
+    "The account is dormant",
+    "The account cannot be reconciled against real orders in Intact",
+    "The account has no contacts",
+    "Nothing — it is optional metadata"
+   ],
+   "c": 1,
+   "e": "accountCode is the Intact join key. Without it the company cannot be matched to actual trading history.",
+   "module": "Data Quality Rules"
+  },
+  {
+   "scenario": "You search Companies for a customer and get two hits: STL Technology Solutions with three open opportunities and a Sales Rep set, and a second STL Technology Solutions with nothing on it. You need to log a new enquiry today.",
+   "q": "What do you do?",
+   "o": [
+    "Use the empty record — it is cleaner",
+    "Create a third record with a clearer name",
+    "Work in the record that holds the open opportunities and flag the duplicate for cleanup",
+    "Log the enquiry against both so it is not missed"
+   ],
+   "c": 2,
+   "e": "Always work in the record with the history and an owner, so one customer's deals do not get split across twins. Then flag the empty duplicate rather than silently leaving it to catch the next person.",
+   "module": "Data Quality Rules"
   }
  ]
 }
